@@ -1,0 +1,196 @@
+using System.Globalization;
+
+namespace W0ltDriverInstaller.Services;
+
+public sealed partial class LocalizationService
+{
+    private readonly Dictionary<string, string> _en = new()
+    {
+        ["app_title"] = "W0ltDriver Installer",
+        ["backup"] = "Backup", ["restore"] = "Restore", ["history"] = "History", ["settings"] = "Settings",
+        ["backup_title"] = "Create a system backup", ["restore_title"] = "Restore from backup",
+        ["drivers"] = "Third-party drivers", ["network"] = "Network & Wi-Fi profiles",
+        ["userdata"] = "User folders", ["system"] = "System profile",
+        ["start"] = "Start", ["cancel"] = "Cancel", ["browse"] = "Browse",
+        ["add_folder"] = "Add custom folder", ["remove"] = "Remove selected",
+        ["folder"] = "Folder", ["archive"] = "Single ZIP archive", ["destination"] = "Backup destination",
+        ["estimated"] = "Estimated size", ["free_space"] = "Free disk space", ["selected"] = "Selected modules",
+        ["skip_large"] = "Skip files larger than 100 MB", ["exclude_temp"] = "Exclude temporary/cache files",
+        ["show_log"] = "Show / Hide Log", ["language"] = "Language", ["default_path"] = "Default backup path",
+        ["save_logs"] = "Save logs to file", ["conflict"] = "File conflict policy",
+        ["skip_existing"] = "Skip existing", ["overwrite"] = "Overwrite", ["keep_both"] = "Keep both (Rename)",
+        ["choose_backup"] = "Choose backup folder or ZIP", ["restore_summary"] = "Backup summary",
+        ["confirm_restore"] = "Restore can modify drivers, network profiles, and user files. Continue?",
+        ["confirm_backup"] = "Start selected backup modules?", ["success"] = "Operation completed",
+        ["failed"] = "Operation failed", ["cancelled"] = "Operation cancelled",
+        ["no_modules"] = "Select at least one module.", ["need_destination"] = "Choose a destination first.",
+        ["insufficient_space"] = "There is not enough free disk space for this backup.",
+        ["saving"] = "Saving settings...", ["open_location"] = "Open location",
+        ["send_to_restore"] = "Load into Restore", ["no_history"] = "No history entries yet.",
+        ["status_ready"] = "Ready", ["progress"] = "Progress", ["path_required"] = "Select a valid path.",
+        ["save_settings"] = "Save", ["refresh"] = "Refresh", ["select_user_folder"] = "Select a folder to include in the backup",
+        ["select_backup_destination"] = "Select backup destination", ["select_backup_folder"] = "Select a backup folder",
+        ["zip_filter"] = "ZIP archive (*.zip)|*.zip", ["all_files_filter"] = "All files (*.*)|*.*",
+        ["select_default_folder"] = "Choose default backup folder", ["estimated_files"] = "{0:N0} files",
+        ["approximate"] = "≈ {0}", ["backup_running"] = "Backing up...", ["restore_running"] = "Restoring...",
+        ["copying_files"] = "Copying user files...", ["exporting_drivers"] = "Exporting third-party drivers...",
+        ["driver_export_exit"] = "Driver export completed with exit code {0}.",
+        ["skipped_inf"] = "Skipped INF: {0}", ["skipped_file"] = "Skipped file: {0}",
+        ["exporting_wifi"] = "Exporting Wi-Fi profiles without plaintext passwords...",
+        ["wifi_export_exit"] = "Wi-Fi export returned exit code {0}.", ["backup_saved"] = "Backup saved to {0}",
+        ["wallpaper_unavailable"] = "Wallpaper unavailable: {0}", ["powercfg_exit"] = "powercfg returned exit code {0}.",
+        ["windows_build_unavailable"] = "Windows build unavailable: {0}",
+        ["installing_drivers"] = "Installing exported drivers...", ["no_driver_infs"] = "No driver INF files were found.",
+        ["could_not_restore"] = "Could not restore {0}: {1}", ["wallpaper_restored"] = "Desktop wallpaper restored.",
+        ["wallpaper_apply_failed"] = "Wallpaper file was copied, but Windows could not apply it.",
+        ["system_info_not_applied"] = "Installed applications and power-plan details remain informational and were not applied.",
+        ["unpack_space_error"] = "The selected drive does not have enough free space to safely unpack this backup.",
+        ["archive_path_error"] = "Archive entry escapes its extraction directory: {0}",
+        ["archive_link_error"] = "Archive contains a link entry: {0}",
+        ["archive_size_error"] = "Archive entry size is invalid: {0}",
+        ["backup_missing"] = "Backup folder or ZIP file was not found: {0}",
+        ["manifest_missing"] = "This backup does not contain manifest.json.",
+        ["manifest_invalid"] = "The backup manifest is empty or invalid.",
+        ["modules_missing"] = "The backup manifest does not declare any included modules.",
+        ["loaded_backup"] = "Loaded backup: {0}", ["backup_count_summary"] = "{0} drivers, {1} Wi-Fi profiles",
+        ["files_skipped"] = "Files skipped: {0}", ["restore_count_summary"] = "{0} restored, {1} skipped, {2} failed",
+        ["restore_summary_log"] = "Restore summary: {0} restored, {1} skipped, {2} failed.",
+        ["verify_space_failed"] = "Could not verify available disk space: {0}",
+        ["settings_load_failed"] = "Settings could not be loaded: {0}", ["settings_saved"] = "Settings saved.",
+        ["settings_save_failed"] = "Settings save failed: {0}", ["history_load_failed"] = "History could not be loaded: {0}",
+        ["history_path_missing"] = "The saved history path no longer exists.", ["open_path_failed"] = "Could not open path: {0}",
+        ["error_title"] = "Error", ["log_write_failed"] = "Log file write failed: {0}",
+        ["estimate_failed"] = "Could not calculate the backup estimate: {0}",
+        ["insufficient_space_detail"] = "Required: {0}; available: {1}.",
+        ["backup_destination_required"] = "A backup destination is required.",
+        ["backup_module_required"] = "Select at least one backup module.",
+        ["archive_exists"] = "The selected ZIP destination already exists.",
+        ["restore_file_root_escape"] = "The backup contains a path outside its declared file root.",
+        ["manifest_path_invalid"] = "The backup manifest contains an invalid relative path.",
+        ["drive_root_restore_blocked"] = "Restoring files directly to a drive root is blocked.",
+        ["protected_restore_blocked"] = "Restore to Windows, Program Files, or ProgramData locations is blocked.",
+        ["restore_path_escape"] = "A restore path escaped its destination root.",
+        ["reparse_restore_blocked"] = "Restore through a symbolic link or reparse point is blocked.",
+        ["reparse_file_blocked"] = "Refusing to overwrite a symbolic link or reparse-point file.",
+        ["tool_not_allowed"] = "Executable is not allowed: {0}",
+        ["tool_start_failed"] = "Unable to start {0}.",
+        ["tool_start_failed_detail"] = "Could not start {0}.",
+        ["backup_operation"] = "Backup", ["restore_operation"] = "Restore",
+        ["choose_backup_title"] = "Choose backup folder or ZIP",
+        ["restore_card_summary"] = "{0} | {1} | {2} | {3} drivers | {4} Wi-Fi profiles | {5} | {6}",
+        ["invalid_backup_detail"] = "The selected backup could not be loaded: {0}",
+        ["history_line"] = "{0} | {1} | {2} | {3}",
+        ["operation_error"] = "Operation failed: {0}",
+        ["admin_required"] = "Administrator permission is required.",
+        ["loading_backup"] = "Loading backup...",
+        ["choose_archive_title"] = "Save backup archive",
+        ["wifi_profile_unsafe"] = "Wi-Fi profile omitted because its exported key was not protected.",
+        ["finalizing_backup"] = "Finalizing backup..."
+    };
+
+    private readonly Dictionary<string, string> _tr = new()
+    {
+        ["app_title"] = "W0ltDriver Installer",
+        ["backup"] = "Yedekle", ["restore"] = "Geri Yükle", ["history"] = "Geçmiş", ["settings"] = "Ayarlar",
+        ["backup_title"] = "Sistem yedeği oluştur", ["restore_title"] = "Yedekten geri yükle",
+        ["drivers"] = "Üçüncü taraf sürücüler", ["network"] = "Ağ ve Wi-Fi profilleri",
+        ["userdata"] = "Kullanıcı klasörleri", ["system"] = "Sistem profili",
+        ["start"] = "Başlat", ["cancel"] = "İptal", ["browse"] = "Gözat",
+        ["add_folder"] = "Özel klasör ekle", ["remove"] = "Seçileni kaldır",
+        ["folder"] = "Klasör", ["archive"] = "Tek ZIP paketi", ["destination"] = "Yedekleme konumu",
+        ["estimated"] = "Tahmini boyut", ["free_space"] = "Boş disk alanı", ["selected"] = "Seçili modüller",
+        ["skip_large"] = "100 MB üzerindeki dosyaları atla", ["exclude_temp"] = "Geçici/önbellek dosyalarını hariç tut",
+        ["show_log"] = "Günlüğü Göster / Gizle", ["language"] = "Dil", ["default_path"] = "Varsayılan yedekleme konumu",
+        ["save_logs"] = "Günlükleri dosyaya kaydet", ["conflict"] = "Dosya çakışma ilkesi",
+        ["skip_existing"] = "Mevcut dosyaları atla", ["overwrite"] = "Üzerine yaz", ["keep_both"] = "İkisini de tut (Yeniden adlandır)",
+        ["choose_backup"] = "Yedek klasörünü veya ZIP'i seçin", ["restore_summary"] = "Yedek özeti",
+        ["confirm_restore"] = "Geri yükleme sürücüleri, ağ profillerini ve kullanıcı dosyalarını değiştirebilir. Devam edilsin mi?",
+        ["confirm_backup"] = "Seçili yedekleme modülleri başlatılsın mı?", ["success"] = "İşlem tamamlandı",
+        ["failed"] = "İşlem başarısız", ["cancelled"] = "İşlem iptal edildi",
+        ["no_modules"] = "En az bir modül seçin.", ["need_destination"] = "Önce bir hedef seçin.",
+        ["insufficient_space"] = "Yedekleme için yeterli boş disk alanı yok.",
+        ["saving"] = "Ayarlar kaydediliyor...", ["open_location"] = "Konumu aç",
+        ["send_to_restore"] = "Geri Yüklemeye Yükle", ["no_history"] = "Henüz geçmiş kaydı yok.",
+        ["status_ready"] = "Hazır", ["progress"] = "İlerleme", ["path_required"] = "Geçerli bir konum seçin.",
+        ["save_settings"] = "Kaydet", ["refresh"] = "Yenile", ["select_user_folder"] = "Yedeğe eklenecek klasörü seçin",
+        ["select_backup_destination"] = "Yedekleme hedefini seçin", ["select_backup_folder"] = "Bir yedek klasörü seçin",
+        ["zip_filter"] = "ZIP arşivi (*.zip)|*.zip", ["all_files_filter"] = "Tüm dosyalar (*.*)|*.*",
+        ["select_default_folder"] = "Varsayılan yedekleme klasörünü seçin", ["estimated_files"] = "{0:N0} dosya",
+        ["approximate"] = "≈ {0}", ["backup_running"] = "Yedekleniyor...", ["restore_running"] = "Geri yükleniyor...",
+        ["copying_files"] = "Kullanıcı dosyaları kopyalanıyor...", ["exporting_drivers"] = "Üçüncü taraf sürücüler dışa aktarılıyor...",
+        ["driver_export_exit"] = "Sürücü dışa aktarma işlemi {0} çıkış koduyla tamamlandı.",
+        ["skipped_inf"] = "INF atlandı: {0}", ["skipped_file"] = "Dosya atlandı: {0}",
+        ["exporting_wifi"] = "Wi-Fi profilleri düz metin parola olmadan dışa aktarılıyor...",
+        ["wifi_export_exit"] = "Wi-Fi dışa aktarma işlemi {0} çıkış kodu döndürdü.", ["backup_saved"] = "Yedek kaydedildi: {0}",
+        ["wallpaper_unavailable"] = "Duvar kâğıdı kullanılamıyor: {0}", ["powercfg_exit"] = "powercfg {0} çıkış kodunu döndürdü.",
+        ["windows_build_unavailable"] = "Windows sürüm bilgisi alınamadı: {0}",
+        ["installing_drivers"] = "Dışa aktarılan sürücüler yükleniyor...", ["no_driver_infs"] = "Sürücü INF dosyası bulunamadı.",
+        ["could_not_restore"] = "{0} geri yüklenemedi: {1}", ["wallpaper_restored"] = "Masaüstü duvar kâğıdı geri yüklendi.",
+        ["wallpaper_apply_failed"] = "Duvar kâğıdı kopyalandı ancak Windows uygulayamadı.",
+        ["system_info_not_applied"] = "Yüklü uygulamalar ve güç planı bilgileri bilgilendirme amaçlıdır; uygulanmadı.",
+        ["unpack_space_error"] = "Yedek güvenli biçimde açmak için seçili diskte yeterli boş alan yok.",
+        ["archive_path_error"] = "Arşiv girdisi açma dizininin dışına çıkıyor: {0}",
+        ["archive_link_error"] = "Arşiv bir bağlantı girdisi içeriyor: {0}",
+        ["archive_size_error"] = "Arşiv girdisinin boyutu geçersiz: {0}",
+        ["backup_missing"] = "Yedek klasörü veya ZIP dosyası bulunamadı: {0}",
+        ["manifest_missing"] = "Bu yedekte manifest.json bulunmuyor.",
+        ["manifest_invalid"] = "Yedek manifesti boş veya geçersiz.",
+        ["modules_missing"] = "Yedek manifestinde dahil edilen modüller belirtilmemiş.",
+        ["loaded_backup"] = "Yedek yüklendi: {0}", ["backup_count_summary"] = "{0} sürücü, {1} Wi-Fi profili",
+        ["files_skipped"] = "Atlanan dosya: {0}", ["restore_count_summary"] = "{0} geri yüklendi, {1} atlandı, {2} başarısız",
+        ["restore_summary_log"] = "Geri yükleme özeti: {0} geri yüklendi, {1} atlandı, {2} başarısız.",
+        ["verify_space_failed"] = "Boş disk alanı doğrulanamadı: {0}",
+        ["settings_load_failed"] = "Ayarlar yüklenemedi: {0}", ["settings_saved"] = "Ayarlar kaydedildi.",
+        ["settings_save_failed"] = "Ayarlar kaydedilemedi: {0}", ["history_load_failed"] = "Geçmiş yüklenemedi: {0}",
+        ["history_path_missing"] = "Geçmişteki konum artık mevcut değil.", ["open_path_failed"] = "Konum açılamadı: {0}",
+        ["error_title"] = "Hata", ["log_write_failed"] = "Günlük dosyasına yazılamadı: {0}",
+        ["estimate_failed"] = "Yedek tahmini hesaplanamadı: {0}",
+        ["insufficient_space_detail"] = "Gerekli: {0}; kullanılabilir: {1}.",
+        ["backup_destination_required"] = "Yedekleme konumu gerekli.",
+        ["backup_module_required"] = "En az bir yedekleme modülü seçin.",
+        ["archive_exists"] = "Seçilen ZIP hedefi zaten mevcut.",
+        ["restore_file_root_escape"] = "Yedek, tanımlı dosya kökünün dışındaki bir yolu içeriyor.",
+        ["manifest_path_invalid"] = "Yedek manifestinde geçersiz bir göreli yol var.",
+        ["drive_root_restore_blocked"] = "Dosyaların doğrudan disk köküne geri yüklenmesi engellendi.",
+        ["protected_restore_blocked"] = "Windows, Program Files veya ProgramData konumlarına geri yükleme engellendi.",
+        ["restore_path_escape"] = "Geri yükleme yolu hedef kökün dışına çıktı.",
+        ["reparse_restore_blocked"] = "Sembolik bağlantı veya yeniden ayrıştırma noktası üzerinden geri yükleme engellendi.",
+        ["reparse_file_blocked"] = "Sembolik bağlantı veya yeniden ayrıştırma noktası olan dosyanın üzerine yazılması engellendi.",
+        ["tool_not_allowed"] = "Çalıştırılabilir dosyaya izin verilmiyor: {0}",
+        ["tool_start_failed"] = "{0} başlatılamadı.",
+        ["tool_start_failed_detail"] = "{0} başlatılamadı.",
+        ["backup_operation"] = "Yedekle", ["restore_operation"] = "Geri yükle",
+        ["choose_backup_title"] = "Yedek klasörünü veya ZIP dosyasını seçin",
+        ["restore_card_summary"] = "{0} | {1} | {2} | {3} sürücü | {4} Wi-Fi profili | {5} | {6}",
+        ["invalid_backup_detail"] = "Seçilen yedek yüklenemedi: {0}",
+        ["history_line"] = "{0} | {1} | {2} | {3}",
+        ["operation_error"] = "İşlem başarısız: {0}",
+        ["admin_required"] = "Yönetici izni gereklidir.",
+        ["loading_backup"] = "Yedek yükleniyor...",
+        ["choose_archive_title"] = "Yedek arşivini kaydet",
+        ["wifi_profile_unsafe"] = "Dışa aktarılan anahtarı korumalı olmadığı için Wi-Fi profili yedeğe alınmadı.",
+        ["finalizing_backup"] = "Yedek tamamlanıyor..."
+    };
+
+    public string Language { get; private set; } = "EN";
+    public event EventHandler? LanguageChanged;
+
+    public string Get(string key)
+    {
+        var tr = Language == "TR";
+        if ((tr ? _tr : _en).TryGetValue(key, out var value)) return value;
+        if ((tr ? _trSearch : _enSearch).TryGetValue(key, out value)) return value;
+        return key;
+    }
+
+    public string Format(string key, params object?[] values) =>
+        string.Format(CultureInfo.CurrentCulture, Get(key), values);
+
+    public void SetLanguage(string language)
+    {
+        var normalized = language.Equals("TR", StringComparison.OrdinalIgnoreCase) ? "TR" : "EN";
+        if (Language == normalized) return;
+        Language = normalized;
+        LanguageChanged?.Invoke(this, EventArgs.Empty);
+    }
+}
